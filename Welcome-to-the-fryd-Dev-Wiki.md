@@ -1,5 +1,3 @@
-# Welcome to the fryd Wiki
-
 This wiki should contain all answers and help you might need. But let's start with the basics: <br/>
 [[What is fryd?]] | [[How does it work?]]
 
