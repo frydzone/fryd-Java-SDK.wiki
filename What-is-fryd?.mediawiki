@@ -1,0 +1,10 @@
+<span style="color: #fd7a2d; font-weight: bold; font-size: 30px;">fryd</span> is a ''Gamification-Platform''.<br/>
+<br/>
+It is basically just like the '''Trophysystem''' from Playstation&trade; or the '''Achievements''' from Xbox Live&trade;, with the difference that there are trophies for everything, not just games. You just register at fryd.zone and can use your fryd Account to achieve trophies and present yourself with them.
+At fryd.zone you get an overview where you can achieve trophies and which you have already achieved.<br/>
+There are also leaderboards. You get XP for every achieved trophy and '''level''' up.<br/>
+
+'''Developers''' can use our open API to create their own trophies and bring Gamification into their own applications.<br/>
+
+Every user can look at what they have achieved at anytime and share his accomplishments with his friends though social media.<br/>
+External applications can use the API to get information about the users, but only if the user approved it.<br/>
