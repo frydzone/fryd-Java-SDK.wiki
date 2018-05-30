@@ -1,1 +1,1 @@
-Welcome to the fryd-Java-SDK wiki!
+[[Welcome to the fryd Dev Wiki]]!
