@@ -1,0 +1,423 @@
+== Basics ==
+To get access to the public interface you have to be registered as a [[How to become a developer? | developer]] and must have an '''Access Token'''. To know how to get a token take a look at the [[OAuth2]] documentation.<br/><br/>
+
+The basic URL for all requests is '''https://api.fryd.zone'''
+
+=== Request ===
+Every request must have an access token. The token can be part of the request body or the request header with the name ''token''. The same is true for ids (like location_id, trophylist_id or trophy_id).<br>
+'''Request Body example''':
+ {
+  "token": ''Access Token'',
+  "user_id" |& "location_id" |& "trophylist_id" |& "trophy_id": ''The unique Id of an entity''
+ }
+
+=== Response ===
+The responses are all based on the same pattern:
+ {
+  "response": { ''requested data'' },
+  "uid": ''A unique id, that can be used to find exceptions'',
+  "message" (OPTIONAL): { 
+    "type": "INFO" | "WARN" | "ERROR",
+    "text": ''message text''
+  }
+ }
+
+== Userinformation ==
+The following requests request user information. You can get the user information of the user who's access token you are using. The user can configure what information you can get in the privacy settings. The only fields that you always get are : '''username''', '''avatarpic_id'''(if an avatar picture exists), '''xp''' and '''level'''.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+| 
+ POST https://api.fryd.zone/api/user HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",
+               }
+'''OR'''
+
+ POST https://api.fryd.zone/api/user HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 429
+ 
+ '''MINIMAL:'''
+ 
+ {
+   "response":    {
+      "id": "57a33c288f30f31a7cdc20g7",
+      "username": "CoolDude1",
+      "xp": 20,
+      "avatarpic_id": "57a33c288f30f31a7cdc20c6",
+      "level": 2
+   },
+   "uid": "CA22F9F5843EE055879C3EE0"
+ }
+
+ '''OR MAXIMAL:'''
+ 
+ {
+   "response":    {
+      "id": "57a33c288f30f31a7cdc20g7",
+      "username": "CoolDude1",
+      "firstname": "Heinz",
+      "lastname": "Hummer",
+      "email": "heinz@hummer.eu",
+      "birthday": "1977-12-11T00:00:00Z",
+      "address":       {
+         "street": "Ladenstraße",
+         "nr": "17",
+         "postal_code": 666666,
+         "city": "Somewhere Town"
+      },
+      "xp": 20,
+      "avatarpic_id": "57a33c288f30f31a7cdc20c6",
+      "level": 2,
+      "progress":       [
+                  {
+            "id": "58eb9af01951b8185c0fa01b",
+            "list_id": "57d019d6b9ad433518b1f665",
+            "trophy_id": "57d13ba1b9ad43348cd2399a",
+            "last_updated": "2016-11-01T00:00:00Z",
+            "points": 10,
+            "achieved": true,
+            "location_id": "57d014e2b9ad432b045c9aae",
+            "location_name": "fryd",
+            "name": "Der Erste"
+         },
+                  {
+            "id": "58eb9b891951b8185c0fa01j",
+            "list_id": "57d019d6b9ad433518b1f666",
+            "trophy_id": "57d13ba1b9ad43348cd2399d",
+            "last_updated": "2016-11-01T00:00:00Z",
+            "points": 5,
+            "achieved": true,
+            "location_id": "57d014e2b9ad432b045c9aae",
+            "location_name": "fryd",
+            "name": "Winning :)"
+         }
+      ]
+   },
+   "uid": "579C1D9EEC78441A1A1FCD07"
+ }
+|-
+|}
+
+Find all achieved trophies of the user (but only for the "asking" fryd spot):
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+| 
+ POST https://api.fryd.zone/api/user/trophies HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",
+               }
+'''OR'''
+
+ POST https://api.fryd.zone/api/user/trophies HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 624
+ 
+ {
+   "response": {"progress":    [
+            {
+         "id": "58eb9af01951b8185c0fa01b",
+         "list_id": "57d019d6b9ad433518b1f665",
+         "trophy_id": "57d13ba1b9ad43348cd2399a",
+         "last_updated": "2016-11-01T00:00:00Z",
+         "points": 10,
+         "achieved": true,
+         "location_id": "57d014e2b9ad432b045c9aae",
+         "name": "Der Erste",
+         "location_name": "fryd"
+      },
+            {
+         "id": "58eb9b891951b8185c0fa01j",
+         "list_id": "57d019d6b9ad433518b1f666",
+         "trophy_id": "57d13ba1b9ad43348cd2399d",
+         "last_updated": "2016-11-01T00:00:00Z",
+         "points": 5,
+         "achieved": true,
+         "location_id": "57d014e2b9ad432b045c9aae",
+         "name": "Winning :)",
+         "location_name": "fryd"
+      }
+   ]},
+   "uid": "7B1B8FC8806707D4CADCB493"
+ }
+|-
+|}
+
+== fryd Spot Information ==
+The following requests get fryd Spot information.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+| 
+ POST https://api.fryd.zone/api/location/ HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",   
+                "location_id": "57d014e2b9ad432b045c9aae"
+               }
+'''OR'''
+
+ GET https://api.fryd.zone/api/location/57d014e2b9ad432b045c9aae HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 495
+ 
+ {
+   "response":    {
+      "id": "57d014e2b9ad432b045c9aae",
+      "name": "SampleApp",
+      "description": "This is a simple sample",
+      "type": "ONLINE",
+      "homepage": "https://www.sample.zone",
+      "age_range": "0-99",
+      "opening_time": {"addition": "Immer, solange es Internet gibt"},
+      "trophylist_id": "57d019d6b9ad433518b1f665",
+      "created": "2016-09-09T00:00:00Z",
+      "owner_id": "57a31fb78f30f31ce41c037f",
+      "status": "ACTIVE"
+   },
+   "uid": "8231DF6E2908459C6CDCE477"
+ }
+|-
+|}
+
+== Trophylist Information ==
+The following request gets all trophylists of a fryd Spot.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+| 
+ POST https://api.fryd.zone/api/trophylists/ HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",   
+                "location_id": "57d014e2b9ad432b045c9aae"
+               }
+'''OR'''
+
+ GET https://api.fryd.zone/api/trophylists/57d014e2b9ad432b045c9aae HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 573
+ 
+ {
+   "response" : {
+     "trophylists" : [ {
+      "id" : "57d019d6b9ad433518b1f665",
+      "name" : "SampleApp Erfolge",
+      "description" : "Alle SampleApp Erfolge",
+      "type" : "LISTE",
+      "iconpic_id" : "67d019d6b9ad433518b1f656"
+    }, {
+      "id" : "57d019d6b9ad433518b1f666",
+      "name" : "SampleApp Alpha Event",
+      "description" : "Erfolge für den Fall",
+      "type" : "EVENT",
+      "start" : "2016-11-01T00:00:00Z",
+      "end" : "2017-02-01T00:00:00Z",
+      "iconpic_id" : "67d019d6b9ad433518b1f656"
+    }, {
+      "id" : "57d019d6b9ad433518b1f668",
+      "name" : "SampleApp Beta Liste",
+      "description" : "Erfolge für den Start.",
+      "type" : "EVENT",
+      "start" : "2016-02-01T00:00:00Z",
+      "end" : "2017-04-01T00:00:00Z",
+      "iconpic_id" : "67d019d6b9ad433518b1f656"
+  } ]
+   },
+   "uid" : "E205DE99399129F0E565A1EF"
+ }
+|-
+|}
+
+== Trophyinformation ==
+The following request gets all trophies in a trophylist.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+| 
+ POST https://api.fryd.zone/api/trophies HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",   
+                "trophylist_id": "57d019d6b9ad433518b1f666"
+               }
+'''OR'''
+
+ GET https://api.fryd.zone/api/trophies/57d019d6b9ad433518b1f666 HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 423
+ 
+ {
+   "response": {
+       "trophys":    [
+            {
+         "id": "58234579a970de1fe42609db",
+         "name": "SampleApp Event komplett Erfolg",
+         "description": "Du hast alle Erfolge von 'SampleApp Bewerber Event' erreicht.",
+         "location_id": "57d014e2b9ad432b045c9aae",
+         "points": 0,
+         "hidden": false,
+         "order": 1,
+         "rarity": 0
+      },
+            {
+         "id": "57d13ba1b9ad43348cd2399d",
+         "name": "Winning :)",
+         "description": "Finde das versteckte Etwas",
+         "location_id": "57d014e2b9ad432b045c9aae",
+         "iconpic_id": "59b7ad8e44f44b14d47986cf",
+         "points": 5,
+         "hidden": false,
+         "order": 2,
+         "rarity": 50
+      },
+            {
+         "id": "57d13ba1b9ad43348cd2399e",
+         "name": "Pausenkönig",
+         "description": "Besiege in einer Pause Hans bei Street Fighter 2 Turbo",
+         "location_id": "57d014e2b9ad432b045c9aae",
+         "points": 25,
+         "hidden": false,
+         "order": 3,
+         "rarity": 0
+      }
+   ]},
+   "uid": "CEDF46790C5336A9DB16B41E"
+ }
+|-
+|}
+
+The following request gets all information from one trophy.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+|  
+ POST https://api.fryd.zone/api/trophy HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: {
+                "token": "57d014e2b9ad432b045c9aaf",   
+                "trophy_id": "57d13ba1b9ad43348cd2399e"
+               }
+'''OR'''
+
+ GET https://api.fryd.zone/api/trophy/57d13ba1b9ad43348cd2399e HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ token: "57d014e2b9ad432b045c9aaf"
+| 
+ HTTP/1.1 200 OK
+ content-type: application/json; charset=utf-8
+ Content-Length: 471
+ 
+ {
+   "response":    {
+      "id": "57d13ba1b9ad43348cd2399e",
+      "name": "Pausenkönig",
+      "description": "Besiege in einer Pause Hans bei Street Fighter 2 Turbo",
+      "type": "INTERNAL",
+      "author_id": "57a31fb78f30f31ce41c037f",
+      "list_id": "57d019d6b9ad433518b1f666",
+      "points": 25,
+      "money": 10,
+      "hidden": false,
+      "order": 3,
+      "difficulty": "EASY",
+      "list_name": "SampleApp Bewerber Event",
+      "author_name": "Blizzard"
+   },
+   "uid": "3D62A14F4F735E4F763FC13B"
+ }
+|-
+|}
+
+== Erfolgstracking ==
+The following request tracks a trophy for a user. You need both token be make such a request.
+
+{| class = "wikitable"
+|-
+! Request
+! Response
+|- 
+|  
+ POST https://api.fryd.zone/api/trophycheck HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ message-body: { 
+                "user_token": "57d014e2b9ad432b045c9aaf",
+                "app_token": "56t416u7d8we284h609f1gfj",
+                "location_id": "585157821d33a9228cb281e2",
+                "secret": "'''Key''' to track a trophy"
+               }
+'''OR'''
+
+ POST https://api.fryd.zone/api/trophycheck HTTP/1.1
+ Accept-Encoding: gzip,deflate
+ Content-Type: application/json
+ user_token: "57d014e2b9ad432b045c9aaf"
+ app_token: "56t416u7d8we284h609f1gfj"
+ message-body: { 
+                "location_id": "585157821d33a9228cb281e2",
+                "secret": "'''Key''' to track a trophy"
+               }
+| 
+ HTTP/1.1 204 No Content
+ Content-Length: 0
+|-
+|}
