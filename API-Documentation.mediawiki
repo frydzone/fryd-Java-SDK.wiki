@@ -273,7 +273,7 @@ The following request gets all trophylists of a fryd Spot.
 |-
 |}
 
-== Trophyinformation ==
+== Trophy Information ==
 The following request gets all trophies in a trophylist.
 
 {| class = "wikitable"
@@ -387,7 +387,7 @@ The following request gets all information from one trophy.
 |-
 |}
 
-== Trophy tracking ==
+== Trophy Tracking ==
 The following request tracks a trophy for a user. You need both token be make such a request.
 
 {| class = "wikitable"
