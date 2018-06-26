@@ -387,7 +387,7 @@ The following request gets all information from one trophy.
 |-
 |}
 
-== Erfolgstracking ==
+== Trophy tracking ==
 The following request tracks a trophy for a user. You need both token be make such a request.
 
 {| class = "wikitable"
