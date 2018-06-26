@@ -5,4 +5,4 @@ If you already have a fryd account, you just need to login to a site or service 
 If you want to have trophies on your site or service, you just have to register yourself as a developer at fryd. Then you just have to create your fryd Spot ([[What is a fryd Spot?]]) and some trophies. Fryd generates a _Key_ for every trophy. These _keys_ you build into your site/service. When you want an trophy to be achieved you just sent fryd the _key_ and we register the trophy for you.<br/>
 
 **fryds basic structure:**<br>
-![](http://wiki.fryd.zone/images/thumb/0/04/Fryd-aufbau.png/800px-Fryd-aufbau.png)
+![](http://publicwiki.fryd.zone/images/thumb/0/04/Fryd-aufbau.png/800px-Fryd-aufbau.png)
